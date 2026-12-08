@@ -102,7 +102,7 @@ class _FaceDetectionScreenState extends State<FaceDetectionScreen> {
         frame.image.height.toDouble(),
       );
       frame.image.dispose();
-      await codec.dispose();
+      codec.dispose();
 
       if (!mounted) return;
       setState(() {
