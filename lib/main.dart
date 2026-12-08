@@ -12,6 +12,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:path_provider/path_provider.dart';
 import 'firebase_options.dart';
+import 'face_detection_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -1508,6 +1509,10 @@ class _HomeScreenState extends State<HomeScreen> {
     // 2. STUDENTS TAB (Admin + Approved Teachers)
     tabs.add(_buildStudentsTab());
     navItems.add(const BottomNavigationBarItem(icon: Icon(Icons.school), label: 'Students'));
+
+    // 3. FACE DETECTION (Admin + signed-in teachers)
+    tabs.add(const FaceDetectionScreen());
+    navItems.add(const BottomNavigationBarItem(icon: Icon(Icons.face_retouching_natural), label: 'Face Scan'));
 
     // 3. REPORTS TAB (Admin Only)
     if (widget.isAdmin) {
