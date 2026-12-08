@@ -300,7 +300,7 @@ class _FaceBoxesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final scale = (size.width / imageSize.width)
-        .clamp(0.0, size.height / imageSize.height);
+        .clamp(0.0, size.height / imageSize.height).toDouble();
     final renderedWidth = imageSize.width * scale;
     final renderedHeight = imageSize.height * scale;
     final offsetX = (size.width - renderedWidth) / 2;
