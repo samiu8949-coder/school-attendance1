@@ -472,7 +472,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // ==================== CSV IMPORT ====================
   Future<void> _importTeachersCSV() async {
-    final result = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['csv']);
+    final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['csv']);
     if (result == null || result.files.single.path == null) return;
     final rows = const CsvToListConverter(shouldParseNumbers: false).convert(
       await File(result.files.single.path!).readAsString(),
@@ -484,13 +484,15 @@ class _HomeScreenState extends State<HomeScreen> {
         cnic: '${row[2]}'.trim(), mobile: '${row[3]}'.trim(),
       ).toMap());
     }
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Teachers CSV Cloud par upload ho gayi!')),
-    );
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Teachers CSV Cloud par upload ho gayi!')),
+      );
+    }
   }
 
   Future<void> _importStudentsCSV() async {
-    final result = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['csv']);
+    final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['csv']);
     if (result == null || result.files.single.path == null) return;
     final rows = const CsvToListConverter(shouldParseNumbers: false).convert(
       await File(result.files.single.path!).readAsString(),
@@ -504,9 +506,11 @@ class _HomeScreenState extends State<HomeScreen> {
         mobile: '${row.length >= 6 ? row[5] : row[4]}'.trim(),
       ).toMap());
     }
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Students CSV Cloud par upload ho gayi!')),
-    );
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Students CSV Cloud par upload ho gayi!')),
+      );
+    }
   }
 
   // ==================== TEACHER ADD / EDIT / ACCESS CONTROL DIALOG ====================
