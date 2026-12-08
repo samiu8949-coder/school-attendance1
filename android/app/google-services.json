@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "356206870656",
+    "project_id": "aljafferschool-e8d1f",
+    "storage_bucket": "aljafferschool-e8d1f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:356206870656:android:8bc48ee894cb5987bb6665",
+        "android_client_info": {
+          "package_name": "com.example.school_attendance"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPkVhVktANrzhSWxCBz343saLGDqjLlqs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
