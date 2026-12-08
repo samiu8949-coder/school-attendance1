@@ -270,7 +270,7 @@ class _FaceDetectionScreenState extends State<FaceDetectionScreen> {
         builder: (context, constraints) {
           return SizedBox.expand(
             child: CustomPaint(
-              painter: _FaceBoxesPainter(
+              foregroundPainter: _FaceBoxesPainter(
                 imageSize: imageSize,
                 faceBoxes: _faceBoxes,
               ),
